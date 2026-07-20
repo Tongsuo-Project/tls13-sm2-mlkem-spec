@@ -110,18 +110,18 @@ informative:
       GB/T: 32918.5-2016
   hybrid:
     title: Hybrid key exchange in TLS 1.3
-    target: https://datatracker.ietf.org/doc/html/draft-ietf-tls-hybrid-design-11
+    target: https://datatracker.ietf.org/doc/html/draft-ietf-tls-hybrid-design-16
     author:
       org: Stebila, D., Fluhrer, S., and S. Gueron
-    date: 2024-10-07
+    date: 2025-09-07
     seriesinfo:
       Work in Progress, Internet-Draft
   ecdhe-mlkem:
     title: Post-quantum hybrid ECDHE-MLKEM Key Agreement for TLSv1.3
-    target: https://datatracker.ietf.org/doc/html/draft-kwiatkowski-tls-ecdhe-mlkem-03
+    target: https://datatracker.ietf.org/doc/html/draft-ietf-tls-ecdhe-mlkem-05
     author:
       org: Kris Kwiatkowski, Panos Kampanakis, Bas Westerbaan, Douglas Stebila 
-    date: 2024-12-24
+    date: 2026-05-26
     seriesinfo:
       Work in Progress, Internet-Draft
 
@@ -161,7 +161,7 @@ The SM2 Elliptic Curve    {#sm2-curve}
 SM2, ISO/IEC 14888-3:2018 {{ISO-SM2}} (as well as in {{GBT.32918.2-2016}})
 is a set of elliptic curve based cryptographic algorithms including digital signature,
 public key encryption and key exchange scheme. In this document, only the
-SM2 elliptic curve is involved, which has already been added assigned by IANA.
+SM2 elliptic curve is involved, which has already been assigned by IANA.
 
 Please read {{curvesm2}} for more information.
 
@@ -285,8 +285,8 @@ curveSM2MLKEM768 defined in this document, it MAY choose to negotiate on it.
 If so, then the server MUST construct its 'key_exchange' value of the 'key_share'
 extension as the concatenation of the server's ephemeral curveSM2 share encoded in
 the same way as the client share and an ML-KEM ciphertext encapsulated by the client's
-encapsulation key. The size of the server share is 1153 bytes (1088 bytes for the
-ML-KEM part and 65 bytes for curveSM2).
+encapsulation key. The size of the server share is 1153 bytes (65 bytes for the
+curveSM2 share and 1088 bytes for the ML-KEM ciphertext).
 
 ### Key Scheduling
 
@@ -315,11 +315,11 @@ IANA Considerations
 ===================
 
 IANA has assigned the value 4590 (0x11EE) with the name 'curveSM2MLKEM768', to the
-"TLS Supported Groups" registry:'
+"TLS Supported Groups" registry:
 
 | Value |     Description     | DTLS-OK | Recommended | Reference |
 |------:+---------------------+---------+-------------+-----------|
-| 4590 (0x11EE)  |  curveSM2MLKEM768   |   No    |     No      | this RFC  |
+| 4590 (0x11EE)  |  curveSM2MLKEM768   |   No    |     No      | this document  |
 
 
 Security Considerations
