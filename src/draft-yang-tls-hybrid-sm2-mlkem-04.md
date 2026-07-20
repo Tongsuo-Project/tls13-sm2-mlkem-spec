@@ -1,8 +1,8 @@
 ---
 title: Hybrid Post-quantum Key Exchange SM2-MLKEM for TLSv1.3
 abbrev: TLSv1.3 hybrid SM2-MLKEM Key Exchange
-docname: draft-yang-tls-hybrid-sm2-mlkem-03
-date: 2025-11-15
+docname: draft-yang-tls-hybrid-sm2-mlkem-04
+date: 2026-07-21
 
 stand_alone: no
 
