@@ -165,6 +165,29 @@ SM2 elliptic curve is involved, which has already been added assigned by IANA.
 
 Please read {{curvesm2}} for more information.
 
+Motivation      {#motivation}
+-----------
+
+{{RFC8998}} defined the ShangMi (SM) cipher suites for TLS 1.3, enabling
+deployments that are required to use the SM algorithm suite to interoperate
+over TLSv1.3. Such a requirement typically arises where applicable national
+cryptographic regulations mandate the use of the SM algorithms.
+
+The transition to post-quantum cryptography introduces a parallel requirement
+for those same deployments. They need protection against the
+"harvest-now, decrypt-later" threat posed by a future cryptographically
+relevant quantum computer, yet they cannot simply switch to a non-SM key
+exchange. Following the hybrid approach described in {{hybrid}}, this document
+combines the classical curveSM2 ECDHE key exchange with the post-quantum key
+encapsulation mechanism ML-KEM768 {{FIPS203}} in a single TLSv1.3 NamedGroup.
+The derived secret remains secure as long as either component is unbroken, so
+an SM-constrained deployment can adopt post-quantum protection without
+abandoning the classical algorithm it is required to use.
+
+In this sense this document is the post-quantum counterpart of {{RFC8998}}:
+where {{RFC8998}} brought the SM cipher suites to TLSv1.3, this document
+carries that work into the post-quantum transition.
+
 Terminology     {#term}
 -----------
 
@@ -302,7 +325,36 @@ IANA has assigned the value 4590 (0x11EE) with the name 'curveSM2MLKEM768', to t
 Security Considerations
 =======================
 
-At the time of writing, there are no security issues
-have been found for relevant algorithms.
+The security of the curveSM2MLKEM768 hybrid key exchange follows the general
+analysis of hybrid key exchange in TLS 1.3 {{hybrid}}.
+
+Hybrid robustness: the shared secret is the concatenation of the curveSM2
+ECDHE shared secret and the ML-KEM768 shared secret ({{kx}}), which is then
+consumed by the standard TLSv1.3 key schedule {{RFC8446}}. The combined key
+exchange remains secure as long as at least one of the two components is
+secure: an adversary able to break curveSM2 (for example, with a
+cryptographically relevant quantum computer) but not ML-KEM768, or able to
+break ML-KEM768 but not curveSM2, still cannot recover the derived secret.
+No security is claimed in the case where both components are broken.
+
+Key share validation: as with {{ecdhe-mlkem}}, both client and server MUST
+process the ECDH part as described in Section 4.2.8.2 of {{RFC8446}},
+including all validity checks, and abort with an illegal_parameter alert if a
+check fails. ML-KEM768 encapsulation and decapsulation MUST be performed as
+specified in {{FIPS203}}, including the input validation required there.
+
+Ephemeral use: the curveSM2 key pair and the ML-KEM768 key pair SHOULD be
+freshly generated for each handshake. Reusing either component across
+handshakes forgoes forward secrecy for the connections involved.
+
+Transcript binding: both the client's and the server's 'key_exchange' values
+are included in the TLSv1.3 handshake transcript, which binds the negotiated
+group and the exchanged shares to the derived keys and, together with the
+negotiation protections of {{RFC8446}}, prevents downgrade or mix-and-match
+attacks between this group and other offered groups.
+
+Security level: curveSM2MLKEM768 targets a post-quantum security level
+consistent with ML-KEM768 {{FIPS203}}; the curveSM2 component provides
+classical security consistent with a 256-bit prime field elliptic curve.
 
 --- back
