@@ -240,6 +240,10 @@ scheme remains vulnerable to a sufficiently capable quantum attacker.
 Deployments requiring hybrid key agreement need to enforce that policy on
 retries as well as on initial connections.
 
+In accordance with Section 4.3.8 of {{RFC9846}}, clients and servers MUST NOT
+reuse a curveSM2MLKEM768 key share across connections. This restriction
+applies to each component of the key share.
+
 Implementations should use side-channel-resistant primitives and
 cryptographically secure randomness. The holder of the decapsulation key can
 recover the encapsulation randomness. A weak generator shared between
