@@ -1,8 +1,8 @@
 ---
 title: Hybrid curveSM2 and ML-KEM-768 Key Agreement for (D)TLS 1.3
 abbrev: curveSM2MLKEM768 for (D)TLS 1.3
-docname: draft-yang-tls-hybrid-sm2-mlkem-04
-date: 2026-12-13
+docname: draft-yang-tls-hybrid-sm2-mlkem-05
+date: 2026-12-14
 
 stand_alone: no
 
