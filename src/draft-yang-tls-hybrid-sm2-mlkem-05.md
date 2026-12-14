@@ -113,6 +113,17 @@ The component order and lengths match those of SecP256r1MLKEM768 in
 Implementations select the curve from the negotiated group, even when the
 encoded shares have identical lengths.
 
+## Motivation
+
+{{RFC8998}} specifies the use of the ShangMi (SM) algorithms in TLS 1.3,
+including curveSM2 for key exchange. It serves deployments that are required to
+use the SM algorithms, typically because applicable national cryptographic
+regulations mandate them. These deployments also need protection against
+"harvest now, decrypt later" attacks, in which recorded traffic is decrypted
+once a cryptographically relevant quantum computer becomes available.
+Switching to a post-quantum group that does not include curveSM2 would not
+meet their requirement to use the SM algorithms.
+
 ## Terminology
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
@@ -271,6 +282,7 @@ RFC Editor: Please remove this appendix before publication.
 ## Changes from -04
 
 * Add Gefei Li as an author.
+* Add a Motivation subsection.
 
 ## Changes from -03
 
