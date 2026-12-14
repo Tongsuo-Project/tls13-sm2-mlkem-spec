@@ -1,8 +1,8 @@
 ---
 title: Hybrid curveSM2 and ML-KEM-768 Key Agreement for (D)TLS 1.3
 abbrev: curveSM2MLKEM768 for (D)TLS 1.3
-docname: draft-yang-tls-hybrid-sm2-mlkem-04
-date: 2026-12-13
+docname: draft-yang-tls-hybrid-sm2-mlkem-05
+date: 2026-12-14
 
 stand_alone: no
 
@@ -65,6 +65,11 @@ author:
         ins: C. Hong
         name: Cheng Hong
         org: Ant Group
+      -
+        ins: G. Li
+        name: Gefei Li
+        org: Keyfactor
+        email: gli@keyfactor.com
 
 normative:
   RFC2119:
@@ -107,6 +112,17 @@ The component order and lengths match those of SecP256r1MLKEM768 in
 {{RFC10024}}. The groups use different curves and distinct identifiers.
 Implementations select the curve from the negotiated group, even when the
 encoded shares have identical lengths.
+
+## Motivation
+
+{{RFC8998}} specifies the use of the ShangMi (SM) algorithms in TLS 1.3,
+including curveSM2 for key exchange. It serves deployments that are required to
+use the SM algorithms, typically because applicable national cryptographic
+regulations mandate them. These deployments also need protection against
+"harvest now, decrypt later" attacks, in which recorded traffic is decrypted
+once a cryptographically relevant quantum computer becomes available.
+Switching to a post-quantum group that does not include curveSM2 would not
+meet their requirement to use the SM algorithms.
 
 ## Terminology
 
@@ -180,7 +196,8 @@ struct {
 When processing a share for this group, the receiver MUST verify the exact
 length specified above before splitting the share. Both peers MUST validate
 the point encoding and perform the checks in Section 4.3.8.2 of {{RFC9846}}
-using curveSM2. The point must be finite, its coordinates must be in range,
+using curveSM2. A `curveSM2_share` whose first octet is not 0x04 fails this
+validation. The point must be finite, its coordinates must be in range,
 and it must satisfy the curve equation. Failure of any of these checks MUST
 cause the receiver to abort with an `illegal_parameter` alert.
 
@@ -259,9 +276,17 @@ share and does not invoke encapsulation again.
 
 --- back
 
-# Changes from -03
+# Change Log
 
 RFC Editor: Please remove this appendix before publication.
+
+## Changes from -04
+
+* Add Gefei Li as an author.
+* Add a Motivation subsection.
+* Clarify that the curveSM2 share must begin with the octet 0x04.
+
+## Changes from -03
 
 * Specify DTLS 1.3 applicability and request an update to the existing registration for group 4590.
 * Clarify share encoding, validation, alerts, and shared secret derivation. The wire format and component order are unchanged.
