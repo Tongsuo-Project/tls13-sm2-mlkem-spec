@@ -65,6 +65,11 @@ author:
         ins: C. Hong
         name: Cheng Hong
         org: Ant Group
+      -
+        ins: G. Li
+        name: Gefei Li
+        org: Keyfactor
+        email: gli@keyfactor.com
 
 normative:
   RFC2119:
@@ -259,9 +264,15 @@ share and does not invoke encapsulation again.
 
 --- back
 
-# Changes from -03
+# Change Log
 
 RFC Editor: Please remove this appendix before publication.
+
+## Changes from -04
+
+* Add Gefei Li as an author.
+
+## Changes from -03
 
 * Specify DTLS 1.3 applicability and request an update to the existing registration for group 4590.
 * Clarify share encoding, validation, alerts, and shared secret derivation. The wire format and component order are unchanged.
