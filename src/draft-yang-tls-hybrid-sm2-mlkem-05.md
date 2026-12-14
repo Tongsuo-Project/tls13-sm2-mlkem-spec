@@ -196,7 +196,8 @@ struct {
 When processing a share for this group, the receiver MUST verify the exact
 length specified above before splitting the share. Both peers MUST validate
 the point encoding and perform the checks in Section 4.3.8.2 of {{RFC9846}}
-using curveSM2. The point must be finite, its coordinates must be in range,
+using curveSM2. A `curveSM2_share` whose first octet is not 0x04 fails this
+validation. The point must be finite, its coordinates must be in range,
 and it must satisfy the curve equation. Failure of any of these checks MUST
 cause the receiver to abort with an `illegal_parameter` alert.
 
@@ -283,6 +284,7 @@ RFC Editor: Please remove this appendix before publication.
 
 * Add Gefei Li as an author.
 * Add a Motivation subsection.
+* Clarify that the curveSM2 share must begin with the octet 0x04.
 
 ## Changes from -03
 
