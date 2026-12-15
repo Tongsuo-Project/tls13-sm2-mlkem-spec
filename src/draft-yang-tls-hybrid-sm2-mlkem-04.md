@@ -1,8 +1,8 @@
 ---
 title: Hybrid curveSM2 and ML-KEM-768 Key Agreement for (D)TLS 1.3
 abbrev: curveSM2MLKEM768 for (D)TLS 1.3
-docname: draft-yang-tls-hybrid-sm2-mlkem-05
-date: 2026-12-14
+docname: draft-yang-tls-hybrid-sm2-mlkem-04
+date: 2026-12-15
 
 stand_alone: no
 
@@ -280,14 +280,11 @@ share and does not invoke encapsulation again.
 
 RFC Editor: Please remove this appendix before publication.
 
-## Changes from -04
-
-* Add Gefei Li as an author.
-* Add a Motivation subsection.
-* Clarify that the curveSM2 share must begin with the octet 0x04.
-
 ## Changes from -03
 
 * Specify DTLS 1.3 applicability and request an update to the existing registration for group 4590.
 * Clarify share encoding, validation, alerts, and shared secret derivation. The wire format and component order are unchanged.
+* Clarify that the curveSM2 share must begin with the octet 0x04.
+* Add a Motivation subsection.
 * Update references and expand security considerations.
+* Add Cheng Hong and Gefei Li as authors.
