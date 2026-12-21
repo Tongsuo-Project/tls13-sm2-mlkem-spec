@@ -24,7 +24,7 @@ nits:   $(NITS)
 	xml2rfc --text $<
 
 %.nits: %.txt
-	idnits --verbose $(TEXT) > $(NITS)
+	idnits --mode submission --no-progress --no-color --output simple $(TEXT) > $(NITS)
 
 open: %.txt
 	open $(TEXT)
