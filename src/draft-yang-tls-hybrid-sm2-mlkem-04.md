@@ -2,7 +2,7 @@
 title: Hybrid curveSM2 and ML-KEM-768 Key Agreement for (D)TLS 1.3
 abbrev: curveSM2MLKEM768 for (D)TLS 1.3
 docname: draft-yang-tls-hybrid-sm2-mlkem-04
-date: 2026-12-15
+date: 2026-12-21
 
 stand_alone: no
 
@@ -31,44 +31,16 @@ author:
         phone: +86-10-5886-8888
         email: yangyang86@lenovo.com
       -
-        ins: C. Peng
-        name: Cong Peng
-        org: Wuhan University
-        street: Dongxihu District
-        city: Wuhan
-        code: 430000
-        country: China
-        phone: +86-186-7403-6424
-        email: cpeng@whu.edu.cn
-      -
-        ins: J. Hu
-        name: Jin Hu
-        org: Infosec
-        street: Haidian District
-        city: Beijing
-        code: 100096
-        country: China
-        phone: +86-158-7172-6539
-        email: hujin@infosec.com.cn
-      -
-        ins: S. Sun
-        name: Shine Sun
-        org: Goodix
-        street: No.1 Meikang Road,Futian District
-        city: Shenzhen
-        code: 518000
-        country: China
-        phone: +86-138-7138-9521
-        email: sunjinlong@goodix.com
-
-      -
         ins: C. Hong
         name: Cheng Hong
         org: Ant Group
+        country: China
+        email: vince.hc@antgroup.com
       -
         ins: G. Li
         name: Gefei Li
         org: Keyfactor
+        country: Australia
         email: gli@keyfactor.com
 
 normative:
@@ -275,6 +247,20 @@ fragmentation, retransmission, and address validation procedures in
 share and does not invoke encapsulation again.
 
 --- back
+
+# Contributors
+
+Cong Peng  
+Wuhan University  
+cpeng@whu.edu.cn  
+
+Jin Hu  
+Infosec  
+hujin@infosec.com.cn  
+
+Shine Sun  
+Goodix  
+sunjinlong@goodix.com  
 
 # Change Log
 
